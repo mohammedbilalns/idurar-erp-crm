@@ -1,5 +1,4 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
 const Model = mongoose.model('Invoice');
 
 const read = async (req, res) => {
@@ -27,4 +26,4 @@ const read = async (req, res) => {
   }
 };
 
-module.exports = read;
+export default read;

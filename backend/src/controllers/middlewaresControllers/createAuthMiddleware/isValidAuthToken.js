@@ -1,7 +1,5 @@
-const jwt = require('jsonwebtoken');
-
-const mongoose = require('mongoose');
-
+import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 const isValidAuthToken = async (req, res, next, { userModel, jwtSecret = 'JWT_SECRET' }) => {
   try {
     const UserPassword = mongoose.model(userModel + 'Password');
@@ -68,4 +66,4 @@ const isValidAuthToken = async (req, res, next, { userModel, jwtSecret = 'JWT_SE
   }
 };
 
-module.exports = isValidAuthToken;
+export default isValidAuthToken;

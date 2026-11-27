@@ -1,21 +1,21 @@
-const createCRUDController = require('@/controllers/middlewaresControllers/createCRUDController');
-const { routesList } = require('@/models/utils');
-
-const { globSync } = require('glob');
-const path = require('path');
+import createCRUDController from '#/controllers/middlewaresControllers/createCRUDController/index.js';
+import { routesList } from '#/models/utils/index.js';
+import { globSync } from 'glob';
+import path from 'path';
 
 const pattern = './src/controllers/appControllers/*/**/';
 const controllerDirectories = globSync(pattern).map((filePath) => {
   return path.basename(filePath);
 });
 
-const appControllers = () => {
+const appControllers = async () => {
   const controllers = {};
   const hasCustomControllers = [];
 
-  controllerDirectories.forEach((controllerName) => {
+  for (const controllerName of controllerDirectories) {
     try {
-      const customController = require('@/controllers/appControllers/' + controllerName);
+      const mod = await import(`#/controllers/appControllers/${controllerName}/index.js`);
+      const customController = mod.default ?? mod;
 
       if (customController) {
         hasCustomControllers.push(controllerName);
@@ -24,7 +24,7 @@ const appControllers = () => {
     } catch (err) {
       throw new Error(err.message);
     }
-  });
+  }
 
   routesList.forEach(({ modelName, controllerName }) => {
     if (!hasCustomControllers.includes(controllerName)) {
@@ -35,4 +35,5 @@ const appControllers = () => {
   return controllers;
 };
 
-module.exports = appControllers();
+const controllers = await appControllers();
+export default controllers;

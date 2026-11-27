@@ -1,14 +1,10 @@
-const express = require('express');
-
-const { catchErrors } = require('@/handlers/errorHandlers');
-
+import express from 'express';
+import { catchErrors } from '#/handlers/errorHandlers.js';
 const router = express.Router();
 
-const adminController = require('@/controllers/coreControllers/adminController');
-const settingController = require('@/controllers/coreControllers/settingController');
-
-const { singleStorageUpload } = require('@/middlewares/uploadMiddleware');
-
+import adminController from '#/controllers/coreControllers/adminController/index.js';
+import settingController from '#/controllers/coreControllers/settingController/index.js';
+import { singleStorageUpload } from '#/middlewares/uploadMiddleware/index.js';
 // //_______________________________ Admin management_______________________________
 
 router.route('/admin/read/:id').get(catchErrors(adminController.read));
@@ -49,4 +45,4 @@ router
     catchErrors(settingController.updateBySettingKey)
   );
 router.route('/setting/updateManySetting').patch(catchErrors(settingController.updateManySetting));
-module.exports = router;
+export default router;

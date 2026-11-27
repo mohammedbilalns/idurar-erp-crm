@@ -1,6 +1,5 @@
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 const authUser = async (req, res, { user, databasePassword, password, UserPasswordModel }) => {
   const isMatch = await bcrypt.compare(databasePassword.salt + password, databasePassword.password);
 
@@ -60,4 +59,4 @@ const authUser = async (req, res, { user, databasePassword, password, UserPasswo
   }
 };
 
-module.exports = authUser;
+export default authUser;

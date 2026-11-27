@@ -1,9 +1,7 @@
-const multer = require('multer');
-const path = require('path');
-const { slugify } = require('transliteration');
-
-const fileFilter = require('./utils/LocalfileFilter');
-
+import multer from 'multer';
+import path from 'path';
+import { slugify } from 'transliteration';
+import fileFilter from './utils/LocalfileFilter.js';
 const singleStorageUpload = ({
   entity,
   fileType = 'default',
@@ -55,4 +53,4 @@ const singleStorageUpload = ({
   return multerStorage;
 };
 
-module.exports = singleStorageUpload;
+export default singleStorageUpload;

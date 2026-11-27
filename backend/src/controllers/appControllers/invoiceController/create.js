@@ -1,11 +1,9 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
 const Model = mongoose.model('Invoice');
 
-const { calculate } = require('@/helpers');
-const { increaseBySettingKey } = require('@/middlewares/settings');
-const schema = require('./schemaValidate');
-
+import { calculate } from '#/helpers.js';
+import { increaseBySettingKey } from '#/middlewares/settings/index.js';
+import schema from './schemaValidate.js';
 const create = async (req, res) => {
   let body = req.body;
 
@@ -71,4 +69,4 @@ const create = async (req, res) => {
   });
 };
 
-module.exports = create;
+export default create;

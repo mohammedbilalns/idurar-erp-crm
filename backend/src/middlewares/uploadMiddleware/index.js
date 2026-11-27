@@ -1,7 +1,8 @@
-const singleStorageUpload = require('./singleStorageUpload');
-const LocalSingleStorage = require('./LocalSingleStorage');
+import singleStorageUpload from './singleStorageUpload.js';
+import LocalSingleStorage from './LocalSingleStorage.js';
+export { singleStorageUpload, LocalSingleStorage };
 
-module.exports = {
+export default {
   singleStorageUpload,
   LocalSingleStorage,
 };

@@ -1,4 +1,4 @@
-exports.passwordVerfication = ({
+export const passwordVerfication = ({
   title = 'Reset your Password',
   name = '',
   link = '',

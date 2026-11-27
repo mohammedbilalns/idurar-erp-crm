@@ -1,19 +1,21 @@
-require('dotenv').config({ path: '.env' });
-require('dotenv').config({ path: '.env.local' });
-const { globSync } = require('glob');
-const fs = require('fs');
-const { generate: uniqueId } = require('shortid');
+import dotenv from 'dotenv';
+import { globSync } from 'glob';
+import fs from 'fs';
+import { nanoid } from 'nanoid';
+import mongoose from 'mongoose';
 
-const mongoose = require('mongoose');
+dotenv.config({ path: '.env' });
+dotenv.config({ path: '.env.local' });
+
 mongoose.connect(process.env.DATABASE);
 
 async function setupApp() {
   try {
-    const Admin = require('../models/coreModels/Admin');
-    const AdminPassword = require('../models/coreModels/AdminPassword');
+    const { default: Admin } = await import('../models/coreModels/Admin.js');
+    const { default: AdminPassword } = await import('../models/coreModels/AdminPassword.js');
     const newAdminPassword = new AdminPassword();
 
-    const salt = uniqueId();
+    const salt = nanoid();
 
     const passwordHash = newAdminPassword.generateHash(salt, 'admin123');
 
@@ -36,7 +38,7 @@ async function setupApp() {
 
     console.log('👍 Admin created : Done!');
 
-    const Setting = require('../models/coreModels/Setting');
+    const { default: Setting } = await import('../models/coreModels/Setting.js');
 
     const settingFiles = [];
 
@@ -50,21 +52,6 @@ async function setupApp() {
     await Setting.insertMany(settingFiles);
 
     console.log('👍 Settings created : Done!');
-
-    const PaymentMode = require('../models/appModels/PaymentMode');
-    const Taxes = require('../models/appModels/Taxes');
-
-    await Taxes.insertMany([{ taxName: 'Tax 0%', taxValue: '0', isDefault: true }]);
-    console.log('👍 Taxes created : Done!');
-
-    await PaymentMode.insertMany([
-      {
-        name: 'Default Payment',
-        description: 'Default Payment Mode (Cash , Wire Transfer)',
-        isDefault: true,
-      },
-    ]);
-    console.log('👍 PaymentMode created : Done!');
 
     console.log('🥳 Setup completed :Success!');
     process.exit();

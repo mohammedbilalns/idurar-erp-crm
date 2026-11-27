@@ -1,10 +1,8 @@
-const jwt = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
-const Joi = require('joi');
-const mongoose = require('mongoose');
-
-const shortid = require('shortid');
-
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
+import Joi from 'joi';
+import mongoose from 'mongoose';
+import { nanoid } from 'nanoid';
 const resetPassword = async (req, res, { userModel }) => {
   const UserPassword = mongoose.model(userModel + 'Password');
   const User = mongoose.model(userModel);
@@ -53,9 +51,9 @@ const resetPassword = async (req, res, { userModel }) => {
     });
   }
 
-  const salt = shortid.generate();
+  const salt = nanoid();
   const hashedPassword = bcrypt.hashSync(salt + password);
-  const emailToken = shortid.generate();
+  const emailToken = nanoid();
 
   const token = jwt.sign(
     {
@@ -72,7 +70,7 @@ const resetPassword = async (req, res, { userModel }) => {
       password: hashedPassword,
       salt: salt,
       emailToken: emailToken,
-      resetToken: shortid.generate(),
+      resetToken: nanoid(),
       emailVerified: true,
     },
     {
@@ -110,4 +108,4 @@ const resetPassword = async (req, res, { userModel }) => {
     });
 };
 
-module.exports = resetPassword;
+export default resetPassword;

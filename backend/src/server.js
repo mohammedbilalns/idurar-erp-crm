@@ -1,18 +1,18 @@
-require('module-alias/register');
-const mongoose = require('mongoose');
-const { globSync } = require('glob');
-const path = require('path');
+import mongoose from 'mongoose';
+import { globSync } from 'glob';
+import path from 'path';
+import { pathToFileURL } from 'url';
+import dotenv from 'dotenv';
 
-// Make sure we are running node 7.6+
-const [major, minor] = process.versions.node.split('.').map(parseFloat);
+dotenv.config({ path: '.env' });
+dotenv.config({ path: '.env.local' });
+
+// Make sure we are running node 20+
+const [major] = process.versions.node.split('.').map((v) => parseFloat(v));
 if (major < 20) {
   console.log('Please upgrade your node.js version at least 20 or greater. 👌\n ');
   process.exit();
 }
-
-// import environmental variables from our variables.env file
-require('dotenv').config({ path: '.env' });
-require('dotenv').config({ path: '.env.local' });
 
 mongoose.connect(process.env.DATABASE);
 
@@ -28,11 +28,11 @@ mongoose.connection.on('error', (error) => {
 const modelsFiles = globSync('./src/models/**/*.js');
 
 for (const filePath of modelsFiles) {
-  require(path.resolve(filePath));
+  await import(pathToFileURL(path.resolve(filePath)).href);
 }
 
 // Start our app!
-const app = require('./app');
+const { default: app } = await import('./app.js');
 app.set('port', process.env.PORT || 8888);
 const server = app.listen(app.get('port'), () => {
   console.log(`Express running → On PORT : ${server.address().port}`);

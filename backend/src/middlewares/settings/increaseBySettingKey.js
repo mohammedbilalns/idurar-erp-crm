@@ -1,5 +1,4 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
 const Model = mongoose.model('Setting');
 
 const increaseBySettingKey = async ({ settingKey }) => {
@@ -31,4 +30,4 @@ const increaseBySettingKey = async ({ settingKey }) => {
   }
 };
 
-module.exports = increaseBySettingKey;
+export default increaseBySettingKey;

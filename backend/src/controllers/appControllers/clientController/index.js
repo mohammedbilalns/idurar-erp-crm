@@ -1,8 +1,6 @@
-const mongoose = require('mongoose');
-const createCRUDController = require('@/controllers/middlewaresControllers/createCRUDController');
-
-const summary = require('./summary');
-
+import mongoose from 'mongoose';
+import createCRUDController from '#/controllers/middlewaresControllers/createCRUDController/index.js';
+import summary from './summary.js';
 function modelController() {
   const Model = mongoose.model('Client');
   const methods = createCRUDController('Client');
@@ -11,4 +9,4 @@ function modelController() {
   return methods;
 }
 
-module.exports = modelController();
+export default modelController();

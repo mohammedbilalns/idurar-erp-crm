@@ -1,5 +1,4 @@
-const currency = require('currency.js');
-
+import currency from 'currency.js';
 const useMoney = ({ settings }) => {
   const {
     currency_symbol,
@@ -49,4 +48,4 @@ const useMoney = ({ settings }) => {
   };
 };
 
-module.exports = useMoney;
+export default useMoney;

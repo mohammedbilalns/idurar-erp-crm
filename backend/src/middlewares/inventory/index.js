@@ -1,5 +1,4 @@
-const generateUniqueNumber = require('../inventory/generateUniqueNumber');
-
-module.exports = {
+import generateUniqueNumber from '../inventory/generateUniqueNumber.js';
+export default {
   generateUniqueNumber,
 };

@@ -1,7 +1,5 @@
-const fs = require('fs');
-
-const mongoose = require('mongoose');
-
+import fs from 'fs';
+import mongoose from 'mongoose';
 const mail = async (req, res) => {
   return res.status(200).json({
     success: true,
@@ -10,4 +8,4 @@ const mail = async (req, res) => {
   });
 };
 
-module.exports = mail;
+export default mail;

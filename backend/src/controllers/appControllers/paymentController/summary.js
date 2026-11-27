@@ -1,9 +1,7 @@
-const mongoose = require('mongoose');
-const moment = require('moment');
-
+import mongoose from 'mongoose';
+import moment from 'moment';
 const Model = mongoose.model('Payment');
-const { loadSettings } = require('@/middlewares/settings');
-
+import { loadSettings } from '#/middlewares/settings/index.js';
 const summary = async (req, res) => {
   let defaultType = 'month';
 
@@ -66,4 +64,4 @@ const summary = async (req, res) => {
   });
 };
 
-module.exports = summary;
+export default summary;

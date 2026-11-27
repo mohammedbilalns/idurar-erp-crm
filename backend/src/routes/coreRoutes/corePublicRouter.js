@@ -1,9 +1,12 @@
-const express = require('express');
+import express from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+import { isPathInside } from '../../utils/is-path-inside.js';
+
 const router = express.Router();
-
-const path = require('path');
-const { isPathInside } = require('../../utils/is-path-inside');
-
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 router.route('/:subPath/:directory/:file').get(function (req, res) {
   try {
     const { subPath, directory, file } = req.params;
@@ -47,4 +50,4 @@ router.route('/:subPath/:directory/:file').get(function (req, res) {
   }
 });
 
-module.exports = router;
+export default router;

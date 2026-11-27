@@ -1,7 +1,5 @@
-const { passwordVerfication } = require('@/emailTemplate/emailVerfication');
-
-const { Resend } = require('resend');
-
+import { passwordVerfication } from '#/emailTemplate/emailVerfication.js';
+import { Resend } from 'resend';
 const sendMail = async ({
   email,
   name,
@@ -23,4 +21,4 @@ const sendMail = async ({
   return data;
 };
 
-module.exports = sendMail;
+export default sendMail;

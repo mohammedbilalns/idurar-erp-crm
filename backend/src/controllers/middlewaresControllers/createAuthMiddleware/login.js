@@ -1,9 +1,6 @@
-const Joi = require('joi');
-
-const mongoose = require('mongoose');
-
-const authUser = require('./authUser');
-
+import Joi from 'joi';
+import mongoose from 'mongoose';
+import authUser from './authUser.js';
 const login = async (req, res, { userModel }) => {
   const UserPasswordModel = mongoose.model(userModel + 'Password');
   const UserModel = mongoose.model(userModel);
@@ -56,4 +53,4 @@ const login = async (req, res, { userModel }) => {
   });
 };
 
-module.exports = login;
+export default login;

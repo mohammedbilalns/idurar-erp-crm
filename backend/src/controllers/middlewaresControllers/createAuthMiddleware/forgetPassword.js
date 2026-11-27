@@ -1,14 +1,10 @@
-const Joi = require('joi');
-
-const mongoose = require('mongoose');
-
-const checkAndCorrectURL = require('./checkAndCorrectURL');
-const sendMail = require('./sendMail');
-const shortid = require('shortid');
-const { loadSettings } = require('@/middlewares/settings');
-
-const { useAppSettings } = require('@/settings');
-
+import Joi from 'joi';
+import mongoose from 'mongoose';
+import checkAndCorrectURL from './checkAndCorrectURL.js';
+import sendMail from './sendMail.js';
+import { nanoid } from 'nanoid';
+import { loadSettings } from '#/middlewares/settings/index.js';
+import { useAppSettings } from '#/settings/index.js';
 const forgetPassword = async (req, res, { userModel }) => {
   const UserPassword = mongoose.model(userModel + 'Password');
   const User = mongoose.model(userModel);
@@ -43,7 +39,7 @@ const forgetPassword = async (req, res, { userModel }) => {
       message: 'No account with this email has been registered.',
     });
 
-  const resetToken = shortid.generate();
+  const resetToken = nanoid();
   await UserPassword.findOneAndUpdate(
     { user: user._id },
     { resetToken },
@@ -76,4 +72,4 @@ const forgetPassword = async (req, res, { userModel }) => {
   });
 };
 
-module.exports = forgetPassword;
+export default forgetPassword;

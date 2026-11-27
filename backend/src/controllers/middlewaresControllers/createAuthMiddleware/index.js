@@ -1,9 +1,8 @@
-const isValidAuthToken = require('./isValidAuthToken');
-const login = require('./login');
-const logout = require('./logout');
-const forgetPassword = require('./forgetPassword');
-const resetPassword = require('./resetPassword');
-
+import isValidAuthToken from './isValidAuthToken.js';
+import login from './login.js';
+import logout from './logout.js';
+import forgetPassword from './forgetPassword.js';
+import resetPassword from './resetPassword.js';
 const createAuthMiddleware = (userModel) => {
   let authMethods = {};
 
@@ -34,4 +33,4 @@ const createAuthMiddleware = (userModel) => {
   return authMethods;
 };
 
-module.exports = createAuthMiddleware;
+export default createAuthMiddleware;

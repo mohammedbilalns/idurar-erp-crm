@@ -1,18 +1,16 @@
-require('dotenv').config({ path: '.env' });
-require('dotenv').config({ path: '.env.local' });
-const { globSync } = require('glob');
-const fs = require('fs');
-const { generate: uniqueId } = require('shortid');
+import dotenv from 'dotenv';
+import { globSync } from 'glob';
+import fs from 'fs';
+import { nanoid } from 'nanoid';
+import Joi from 'joi';
 
-const mongoose = require('mongoose');
-
+dotenv.config({ path: '.env' });
+dotenv.config({ path: '.env.local' });
+import mongoose from 'mongoose';
 const setup = async (req, res) => {
   const Admin = mongoose.model('Admin');
   const AdminPassword = mongoose.model('AdminPassword');
   const Setting = mongoose.model('Setting');
-
-  const PaymentMode = mongoose.model('PaymentMode');
-  const Taxes = mongoose.model('Taxes');
 
   const newAdminPassword = new AdminPassword();
 
@@ -37,7 +35,7 @@ const setup = async (req, res) => {
     });
   }
 
-  const salt = uniqueId();
+  const salt = nanoid();
 
   const passwordHash = newAdminPassword.generateHash(salt, password);
 
@@ -81,16 +79,6 @@ const setup = async (req, res) => {
 
   await Setting.insertMany(settingData);
 
-  await Taxes.insertMany([{ taxName: 'Tax 0%', taxValue: '0', isDefault: true }]);
-
-  await PaymentMode.insertMany([
-    {
-      name: 'Default Payment',
-      description: 'Default Payment Mode (Cash , Wire Transfer)',
-      isDefault: true,
-    },
-  ]);
-
   return res.status(200).json({
     success: true,
     result: {},
@@ -98,4 +86,4 @@ const setup = async (req, res) => {
   });
 };
 
-module.exports = setup;
+export default setup;

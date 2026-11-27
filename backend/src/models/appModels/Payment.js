@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
+import mongooseAutopopulate from 'mongoose-autopopulate';
 const paymentSchema = new mongoose.Schema({
   removed: {
     type: Boolean,
@@ -53,5 +53,5 @@ const paymentSchema = new mongoose.Schema({
     default: Date.now,
   },
 });
-paymentSchema.plugin(require('mongoose-autopopulate'));
-module.exports = mongoose.model('Payment', paymentSchema);
+paymentSchema.plugin(mongooseAutopopulate);
+export default mongoose.model('Payment', paymentSchema);

@@ -1,17 +1,14 @@
-const { modelsFiles } = require('@/models/utils');
-
-const mongoose = require('mongoose');
-
-const create = require('./create');
-const read = require('./read');
-const update = require('./update');
-const remove = require('./remove');
-const search = require('./search');
-const filter = require('./filter');
-const summary = require('./summary');
-const listAll = require('./listAll');
-const paginatedList = require('./paginatedList');
-
+import { modelsFiles } from '#/models/utils/index.js';
+import mongoose from 'mongoose';
+import create from './create.js';
+import read from './read.js';
+import update from './update.js';
+import remove from './remove.js';
+import search from './search.js';
+import filter from './filter.js';
+import summary from './summary.js';
+import listAll from './listAll.js';
+import paginatedList from './paginatedList.js';
 const createCRUDController = (modelName) => {
   if (!modelsFiles.includes(modelName)) {
     throw new Error(`Model ${modelName} does not exist`);
@@ -32,4 +29,4 @@ const createCRUDController = (modelName) => {
   return crudMethods;
 };
 
-module.exports = createCRUDController;
+export default createCRUDController;

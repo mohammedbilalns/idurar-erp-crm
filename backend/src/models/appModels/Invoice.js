@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
+import mongooseAutopopulate from 'mongoose-autopopulate';
 const invoiceSchema = new mongoose.Schema({
   removed: {
     type: Boolean,
@@ -175,5 +175,5 @@ const invoiceSchema = new mongoose.Schema({
   },
 });
 
-invoiceSchema.plugin(require('mongoose-autopopulate'));
-module.exports = mongoose.model('Invoice', invoiceSchema);
+invoiceSchema.plugin(mongooseAutopopulate);
+export default mongoose.model('Invoice', invoiceSchema);

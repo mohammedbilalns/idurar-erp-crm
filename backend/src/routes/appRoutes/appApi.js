@@ -1,10 +1,9 @@
-const express = require('express');
-const { catchErrors } = require('@/handlers/errorHandlers');
+import express from 'express';
+import { catchErrors } from '#/handlers/errorHandlers.js';
 const router = express.Router();
 
-const appControllers = require('@/controllers/appControllers');
-const { routesList } = require('@/models/utils');
-
+import appControllers from '#/controllers/appControllers/index.js';
+import { routesList } from '#/models/utils/index.js';
 const routerApp = (entity, controller) => {
   router.route(`/${entity}/create`).post(catchErrors(controller['create']));
   router.route(`/${entity}/read/:id`).get(catchErrors(controller['read']));
@@ -30,4 +29,4 @@ routesList.forEach(({ entity, controllerName }) => {
   routerApp(entity, controller);
 });
 
-module.exports = router;
+export default router;

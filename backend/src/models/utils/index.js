@@ -1,6 +1,5 @@
-const { basename, extname } = require('path');
-const { globSync } = require('glob');
-
+import { basename, extname } from 'path';
+import { globSync } from 'glob';
 const appModelsFiles = globSync('./src/models/appModels/**/*.js');
 
 const pattern = './src/models/**/*.js';
@@ -33,7 +32,7 @@ for (const filePath of appModelsFiles) {
   );
   const entity = fileNameWithoutExtension.toLowerCase();
 
-  controllerName = fileNameLowerCaseFirstChar + 'Controller';
+  const controllerName = fileNameLowerCaseFirstChar + 'Controller';
   constrollersList.push(controllerName);
   appModelsList.push(modelName);
   entityList.push(entity);
@@ -46,4 +45,5 @@ for (const filePath of appModelsFiles) {
   routesList.push(route);
 }
 
-module.exports = { constrollersList, appModelsList, modelsFiles, entityList, routesList };
+export { constrollersList, appModelsList, modelsFiles, entityList, routesList };
+export default { constrollersList, appModelsList, modelsFiles, entityList, routesList };

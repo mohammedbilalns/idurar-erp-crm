@@ -1,16 +1,15 @@
-const createCRUDController = require('@/controllers/middlewaresControllers/createCRUDController');
+import createCRUDController from '#/controllers/middlewaresControllers/createCRUDController/index.js';
 const methods = createCRUDController('Payment');
 
-const create = require('./create');
-const summary = require('./summary');
-const update = require('./update');
-const remove = require('./remove');
-const sendMail = require('./sendMail');
-
+import create from './create.js';
+import summary from './summary.js';
+import update from './update.js';
+import remove from './remove.js';
+import sendMail from './sendMail.js';
 methods.mail = sendMail;
 methods.create = create;
 methods.update = update;
 methods.delete = remove;
 methods.summary = summary;
 
-module.exports = methods;
+export default methods;

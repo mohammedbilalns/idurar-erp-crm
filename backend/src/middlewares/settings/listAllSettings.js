@@ -1,5 +1,4 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
 const Model = mongoose.model('Setting');
 
 const listAllSettings = async () => {
@@ -19,4 +18,4 @@ const listAllSettings = async () => {
   }
 };
 
-module.exports = listAllSettings;
+export default listAllSettings;

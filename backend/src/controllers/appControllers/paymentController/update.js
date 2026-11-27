@@ -1,11 +1,8 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
 const Model = mongoose.model('Payment');
 const Invoice = mongoose.model('Invoice');
-const custom = require('@/controllers/pdfController');
-
-const { calculate } = require('@/helpers');
-
+import custom from '#/controllers/pdfController/index.js';
+import { calculate } from '#/helpers.js';
 const update = async (req, res) => {
   if (req.body.amount === 0) {
     return res.status(202).json({
@@ -83,4 +80,4 @@ const update = async (req, res) => {
   });
 };
 
-module.exports = update;
+export default update;

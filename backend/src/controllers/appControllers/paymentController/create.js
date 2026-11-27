@@ -1,11 +1,8 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
 const Model = mongoose.model('Payment');
 const Invoice = mongoose.model('Invoice');
-const custom = require('@/controllers/pdfController');
-
-const { calculate } = require('@/helpers');
-
+import custom from '#/controllers/pdfController/index.js';
+import { calculate } from '#/helpers.js';
 const create = async (req, res) => {
   // Creating a new document in the collection
   if (req.body.amount === 0) {
@@ -83,4 +80,4 @@ const create = async (req, res) => {
   });
 };
 
-module.exports = create;
+export default create;

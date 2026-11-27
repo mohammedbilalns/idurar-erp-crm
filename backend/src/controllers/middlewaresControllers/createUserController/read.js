@@ -1,5 +1,4 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
 const read = async (userModel, req, res) => {
   const User = mongoose.model(userModel);
 
@@ -35,4 +34,4 @@ const read = async (userModel, req, res) => {
   }
 };
 
-module.exports = read;
+export default read;

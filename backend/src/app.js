@@ -1,20 +1,15 @@
-const express = require('express');
-
-const cors = require('cors');
-const compression = require('compression');
-
-const cookieParser = require('cookie-parser');
-
-const coreAuthRouter = require('./routes/coreRoutes/coreAuth');
-const coreApiRouter = require('./routes/coreRoutes/coreApi');
-const coreDownloadRouter = require('./routes/coreRoutes/coreDownloadRouter');
-const corePublicRouter = require('./routes/coreRoutes/corePublicRouter');
-const adminAuth = require('./controllers/coreControllers/adminAuth');
-
-const errorHandlers = require('./handlers/errorHandlers');
-const erpApiRouter = require('./routes/appRoutes/appApi');
-
-const fileUpload = require('express-fileupload');
+import express from 'express';
+import cors from 'cors';
+import compression from 'compression';
+import cookieParser from 'cookie-parser';
+import coreAuthRouter from './routes/coreRoutes/coreAuth.js';
+import coreApiRouter from './routes/coreRoutes/coreApi.js';
+import coreDownloadRouter from './routes/coreRoutes/coreDownloadRouter.js';
+import corePublicRouter from './routes/coreRoutes/corePublicRouter.js';
+import adminAuth from './controllers/coreControllers/adminAuth/index.js';
+import errorHandlers from './handlers/errorHandlers.js';
+import erpApiRouter from './routes/appRoutes/appApi.js';
+//import fileUpload from 'express-fileupload';
 // create our Express app
 const app = express();
 
@@ -49,4 +44,4 @@ app.use(errorHandlers.notFound);
 app.use(errorHandlers.productionErrors);
 
 // done! we export it so we can start the site in start.js
-module.exports = app;
+export default app;

@@ -1,6 +1,5 @@
-const downloadPdf = require('@/handlers/downloadHandler/downloadPdf');
-const express = require('express');
-
+import downloadPdf from '#/handlers/downloadHandler/downloadPdf.js';
+import express from 'express';
 const router = express.Router();
 
 router.route('/:directory/:file').get(function (req, res) {
@@ -18,4 +17,4 @@ router.route('/:directory/:file').get(function (req, res) {
   }
 });
 
-module.exports = router;
+export default router;

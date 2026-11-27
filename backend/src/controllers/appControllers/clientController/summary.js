@@ -1,6 +1,5 @@
-const mongoose = require('mongoose');
-const moment = require('moment');
-
+import mongoose from 'mongoose';
+import moment from 'moment';
 const InvoiceModel = mongoose.model('Invoice');
 
 const summary = async (Model, req, res) => {
@@ -94,4 +93,4 @@ const summary = async (Model, req, res) => {
   });
 };
 
-module.exports = summary;
+export default summary;

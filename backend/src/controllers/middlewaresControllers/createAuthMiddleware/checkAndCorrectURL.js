@@ -12,4 +12,4 @@ function checkAndCorrectURL(url) {
   return httpType + url;
 }
 
-module.exports = checkAndCorrectURL;
+export default checkAndCorrectURL;

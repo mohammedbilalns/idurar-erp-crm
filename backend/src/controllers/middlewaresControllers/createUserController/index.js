@@ -1,9 +1,7 @@
-const read = require('./read');
-const updateProfile = require('./updateProfile');
-
-const updatePassword = require('./updatePassword');
-const updateProfilePassword = require('./updateProfilePassword');
-
+import read from './read.js';
+import updateProfile from './updateProfile.js';
+import updatePassword from './updatePassword.js';
+import updateProfilePassword from './updateProfilePassword.js';
 const createUserController = (userModel) => {
   let userController = {};
 
@@ -16,4 +14,4 @@ const createUserController = (userModel) => {
   return userController;
 };
 
-module.exports = createUserController;
+export default createUserController;

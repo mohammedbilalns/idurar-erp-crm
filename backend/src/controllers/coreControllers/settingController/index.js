@@ -1,12 +1,11 @@
-const createCRUDController = require('@/controllers/middlewaresControllers/createCRUDController');
+import createCRUDController from '#/controllers/middlewaresControllers/createCRUDController/index.js';
 const crudController = createCRUDController('Setting');
 
-const listBySettingKey = require('./listBySettingKey');
-const readBySettingKey = require('./readBySettingKey');
-const updateBySettingKey = require('./updateBySettingKey');
-const updateManySetting = require('./updateManySetting');
-const listAll = require('./listAll');
-
+import listBySettingKey from './listBySettingKey.js';
+import readBySettingKey from './readBySettingKey.js';
+import updateBySettingKey from './updateBySettingKey.js';
+import updateManySetting from './updateManySetting.js';
+import listAll from './listAll.js';
 const settingMethods = {
   read: crudController.read,
   create: crudController.create,
@@ -21,4 +20,4 @@ const settingMethods = {
   updateManySetting,
 };
 
-module.exports = settingMethods;
+export default settingMethods;

@@ -1,12 +1,9 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
 const Model = mongoose.model('Invoice');
 
-const custom = require('@/controllers/pdfController');
-
-const { calculate } = require('@/helpers');
-const schema = require('./schemaValidate');
-
+import custom from '#/controllers/pdfController/index.js';
+import { calculate } from '#/helpers.js';
+import schema from './schemaValidate.js';
 const update = async (req, res) => {
   let body = req.body;
 
@@ -80,4 +77,4 @@ const update = async (req, res) => {
   });
 };
 
-module.exports = update;
+export default update;

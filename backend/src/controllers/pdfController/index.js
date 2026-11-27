@@ -1,18 +1,31 @@
-const pug = require('pug');
-const fs = require('fs');
-const moment = require('moment');
-let pdf = require('html-pdf');
-const { listAllSettings, loadSettings } = require('@/middlewares/settings');
-const { getData } = require('@/middlewares/serverData');
-const useLanguage = require('@/locale/useLanguage');
-const { useMoney, useDate } = require('@/settings');
+import pug from 'pug';
+import fs from 'fs';
+import path from 'path';
+import moment from 'moment';
+import puppeteer from 'puppeteer';
+import dotenv from 'dotenv';
+
+import { loadSettings } from '#/middlewares/settings/index.js';
+import useLanguage from '#/locale/useLanguage.js';
+import { useMoney, useDate } from '#/settings/index.js';
+
+dotenv.config({ path: '.env' });
+dotenv.config({ path: '.env.local' });
 
 const pugFiles = ['invoice', 'offer', 'quote', 'payment'];
 
-require('dotenv').config({ path: '.env' });
-require('dotenv').config({ path: '.env.local' });
+let browserPromise;
 
-exports.generatePdf = async (
+const getBrowser = () => {
+  if (!browserPromise) {
+    browserPromise = puppeteer.launch({
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    });
+  }
+  return browserPromise;
+};
+
+export const generatePdf = async (
   modelName,
   info = { filename: 'pdf_file', format: 'A5', targetLocation: '' },
   result,
@@ -67,18 +80,32 @@ exports.generatePdf = async (
         moment: moment,
       });
 
-      pdf
-        .create(htmlContent, {
+      const browser = await getBrowser();
+      const page = await browser.newPage();
+      try {
+        await page.setContent(htmlContent, { waitUntil: 'networkidle0' });
+        fs.mkdirSync(path.dirname(targetLocation), { recursive: true });
+        await page.pdf({
+          path: targetLocation,
           format: info.format,
-          orientation: 'portrait',
-          border: '10mm',
-        })
-        .toFile(targetLocation, function (error) {
-          if (error) throw new Error(error);
-          if (callback) callback();
+          landscape: false,
+          margin: {
+            top: '10mm',
+            right: '10mm',
+            bottom: '10mm',
+            left: '10mm',
+          },
+          printBackground: true,
         });
+      } finally {
+        await page.close();
+      }
+
+      if (callback) await callback();
     }
   } catch (error) {
     throw new Error(error);
   }
 };
+
+export default { generatePdf };

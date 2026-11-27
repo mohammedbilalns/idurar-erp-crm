@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-
+import mongoose from 'mongoose';
+import mongooseAutopopulate from 'mongoose-autopopulate';
 const schema = new mongoose.Schema({
   removed: {
     type: Boolean,
@@ -30,6 +30,6 @@ const schema = new mongoose.Schema({
   },
 });
 
-schema.plugin(require('mongoose-autopopulate'));
+schema.plugin(mongooseAutopopulate);
 
-module.exports = mongoose.model('Client', schema);
+export default mongoose.model('Client', schema);

@@ -1,8 +1,7 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 const Schema = mongoose.Schema;
 
-const bcrypt = require('bcryptjs');
-
+import bcrypt from 'bcryptjs';
 const AdminPasswordSchema = new Schema({
   removed: {
     type: Boolean,
@@ -44,4 +43,4 @@ AdminPasswordSchema.methods.validPassword = function (salt, userpassword) {
   return bcrypt.compareSync(salt + userpassword, this.password);
 };
 
-module.exports = mongoose.model('AdminPassword', AdminPasswordSchema);
+export default mongoose.model('AdminPassword', AdminPasswordSchema);

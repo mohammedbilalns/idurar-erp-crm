@@ -1,12 +1,11 @@
-require('dotenv').config({ path: '.env' });
-require('dotenv').config({ path: '.env.local' });
+import dotenv from 'dotenv';
+import path from 'path';
 
-const path = require('path');
-const { slugify } = require('transliteration');
-const fileFilterMiddleware = require('./utils/fileFilterMiddleware');
-
-const { S3Client, PutObjectCommand } = require('@aws-sdk/client-s3');
-
+dotenv.config({ path: '.env' });
+dotenv.config({ path: '.env.local' });
+import { slugify } from 'transliteration';
+import fileFilterMiddleware from './utils/fileFilterMiddleware.js';
+import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 const secretAccessKey = process.env.DO_SPACES_SECRET;
 const accessKeyId = process.env.DO_SPACES_KEY;
 const endpoint = 'https://' + process.env.DO_SPACES_URL;
@@ -91,4 +90,4 @@ const DoSingleStorage = ({
   };
 };
 
-module.exports = DoSingleStorage;
+export default DoSingleStorage;

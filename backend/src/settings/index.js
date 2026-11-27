@@ -1,8 +1,10 @@
-const useDate = require('./useDate');
-const useMoney = require('./useMoney');
-const useAppSettings = require('./useAppSettings');
+import useDate from './useDate.js';
+import useMoney from './useMoney.js';
+import useAppSettings from './useAppSettings.js';
 
-module.exports = {
+export { useDate, useMoney, useAppSettings };
+
+export default {
   useDate,
   useMoney,
   useAppSettings,

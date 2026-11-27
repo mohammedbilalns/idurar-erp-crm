@@ -1,8 +1,6 @@
-const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
-
-const { generate: uniqueId } = require('shortid');
-
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+import { nanoid } from 'nanoid';
 const updateProfilePassword = async (userModel, req, res) => {
   const UserPassword = mongoose.model(userModel + 'Password');
 
@@ -23,7 +21,7 @@ const updateProfilePassword = async (userModel, req, res) => {
 
   // Find document by id and updates with the required fields
 
-  const salt = uniqueId();
+  const salt = nanoid();
 
   const passwordHash = bcrypt.hashSync(salt + password);
 
@@ -62,4 +60,4 @@ const updateProfilePassword = async (userModel, req, res) => {
   });
 };
 
-module.exports = updateProfilePassword;
+export default updateProfilePassword;
